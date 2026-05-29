@@ -1,0 +1,36 @@
+\section{Extended Referral and Adaptation Design}
+\label{app:referral_adaptation}
+
+% Detailed mechanisms deferred from Section 4.4:
+
+% One-hop referral:
+%   When known participants cannot satisfy the request, they may return
+%   a referral to another agent. The requester can optionally query the
+%   referred agent within the same request budget.
+
+% Limited-depth referral:
+%   Referral chains are capped at depth d (e.g., d=2) to control cost
+%   and prevent runaway discovery.
+
+% Referral trust:
+%   Referrals are weighted by the referring agent's trust score and the
+%   historical usefulness of its past referrals.
+
+% Referral weight update:
+%   After feedback, referral weights are updated based on whether the
+%   referred agent contributed accepted candidates.
+
+% Referral risk control:
+%   Mechanisms for detecting noisy or malicious referrals:
+%   - referral frequency thresholding
+%   - cross-validation against known-good participants
+%   - user-level referral approval for new agents
+
+% Long-term network adaptation:
+%   Over repeated interactions, the social-agent graph can be updated to
+%   reflect observed usefulness, trust changes, and emergent referral paths.
+%   This creates the possibility of continual improvement, but requires
+%   careful evaluation and constraints to avoid feedback loops and
+%   manipulation.
+
+% [TODO: formal algorithm or pseudocode for referral protocol]

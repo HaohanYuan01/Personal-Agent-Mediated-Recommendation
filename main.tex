@@ -1,0 +1,111 @@
+% This must be in the first 5 lines to tell arXiv to use pdfLaTeX, which is strongly recommended.
+\pdfoutput=1
+
+\documentclass[11pt]{article}
+
+% Change "review" to "final" to generate the final (sometimes called camera-ready) version.
+% Change to "preprint" to generate a non-anonymous version with page numbers.
+\usepackage[review]{acl}
+
+% Standard package includes
+\usepackage{times}
+\usepackage{latexsym}
+
+% Draw tables
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{makecell}
+\usepackage{subcaption}
+
+\newtheorem{definition}{Definition}
+
+\newcolumntype{C}{>{\centering\arraybackslash}p{0.07\textwidth}}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+
+\newcommand{\red}{\textcolor{red}}
+
+\title{Position: Recommender Systems Should Move from\\Platform-Centric Ranking to Personal Agent-Mediated Recommendation}
+
+\author{Anonymous}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Recommender systems have long been built around platform-centric ranking,
+where a centralized platform owns user data, models preferences, and selects
+items on the user's behalf.
+The rise of personal language agents---owned by users and acting on their
+behalf---changes this interface: a user can delegate searching, requesting,
+comparing, aggregating, and deciding across distributed sources, services, and
+social contacts.
+We argue that recommender systems should move from platform-centric ranking to
+\textbf{Personal Agent-Mediated Recommendation}, a paradigm in which a
+user-owned personal agent mediates the recommendation process by interpreting
+intent, discovering and routing to relevant peer or service agents, injecting
+context into personalized requests, aggregating multi-channel responses, and
+adapting through feedback under cost, latency, privacy, and trust constraints.
+We position this paradigm against social, federated, conversational, and
+agentic recommendation, and against general multi-agent collaboration, showing
+that each captures only a fragment of the mediated workflow.
+We then formalize the paradigm, propose a reference methodology spanning
+discovery, routing, context injection, candidate aggregation, presentation,
+and feedback-driven network adaptation, and design a seed benchmark with pilot
+experiments that surface its distinctive gains, costs, and failure modes.
+Our goal is not a finished system but a concrete research agenda for treating
+the personal agent as the mediator of recommendation.
+\end{abstract}
+
+% 1. Introduction
+\input{content/1introduction}
+
+% 2. Background
+\input{content/2background}
+
+% 3. Definition
+\input{content/3definition}
+
+% 4. Methodology
+\input{content/4methodology}
+
+% 5. Benchmark Design
+\input{content/5benchmark}
+
+% 6. Experiments
+\input{content/6experiments}
+
+% 7. Analysis
+\input{content/7analysis}
+
+% 8. Discussion and Implications
+\input{content/8discussion}
+
+% 9. Future Work
+\input{content/9futurework}
+
+\section*{Limitations}
+% Discuss limitations of the seed benchmark, pilot experiments, and the scope of the position.
+
+\bibliography{custom}
+
+\appendix
+\input{content/appendix/A_benchmark_schema}
+\input{content/appendix/B_failure_taxonomy}
+\input{content/appendix/C_additional_metrics}
+\input{content/appendix/D_referral_adaptation}
+
+\end{document}

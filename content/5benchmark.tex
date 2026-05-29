@@ -1,0 +1,76 @@
+\section{Benchmark Design}
+\label{sec:benchmark}
+
+\subsection{Tasks and Scenarios}
+
+We design three task scenarios that together cover the core phenomena of
+Personal Agent-Mediated Recommendation.
+
+\noindent\textbf{Scenario A: Social Recommendation.}
+A user requests recommendations for items such as restaurants, movies,
+travel destinations, or AI tools.
+The personal agent selects participants from the social-agent graph,
+injects context, collects candidate items, and aggregates responses into a
+ranked list.
+This scenario tests basic mediation quality and cost.
+
+\noindent\textbf{Scenario B: Agent Marketplace.}
+A user seeks an agent to complete a task.
+The personal agent discovers, filters, and ranks candidate agents from a
+marketplace, explaining the recommendation with reference to the user's
+needs and participant profiles.
+This scenario tests agent-as-item recommendation.
+
+\noindent\textbf{Scenario C: Referral-based Agent Discovery.}
+When known participants are insufficient to cover the request, a queried
+agent may refer the requester to other agents, forming a one-hop or
+limited-depth referral chain.
+This scenario tests whether referral expands coverage for long-tail requests.
+
+\subsection{Data Format and Interaction Traces}
+
+\begin{table}[t]
+\centering
+\caption{Benchmark data components.}
+\label{tab:benchmark_components}
+\begin{tabularx}{\columnwidth}{lX}
+\toprule
+\textbf{Component} & \textbf{Description} \\
+\midrule
+User profiles          & Preferences, constraints, history \\
+Participant profiles   & Requester-maintained, per-participant \\
+Social-agent graph     & Friends, trust, subscriptions, referrals \\
+Requests               & Natural-language user requests \\
+Injected queries       & Context-injected, per-participant \\
+Responses              & Candidates, evidence, rationale \\
+Interaction traces     & Multi-agent communication logs \\
+Costs                  & Tokens, latency, rounds, API calls \\
+Feedback               & User selections, ratings, corrections \\
+Updates (optional)     & Profile, routing weight, trust changes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Detailed schema definitions are provided in Appendix~\ref{app:benchmark_schema}.
+
+\subsection{Baselines and Metrics}
+
+\noindent\textbf{Baselines.}
+We compare against five baselines:
+(1)~\textit{Single Agent}---a single LLM agent answers without querying others;
+(2)~\textit{Centralized Aggregator}---a central agent queries all participants
+without routing;
+(3)~\textit{Multi-Agent Collaboration}---standard multi-agent setup without
+recommendation-specific routing;
+(4)~\textit{Multi-Agent + Routing}---adds similarity- or trust-based routing;
+(5)~\textit{Multi-Agent + Referral}---adds one-hop referral expansion.
+
+\noindent\textbf{Metrics.}
+\textit{Quality}: preference win rate, Recall@$K$, NDCG@$K$.
+\textit{Cost}: token count, latency, API calls, number of queried agents.
+\textit{Discovery and routing}: discovery success rate, coverage, referral
+usefulness.
+\textit{Failure}: wrong discovery, poor routing, vague context injection,
+hallucinated candidate, duplicate candidate, aggregation failure, constraint
+violation.
+Extended metrics are listed in Appendix~\ref{app:additional_metrics}.

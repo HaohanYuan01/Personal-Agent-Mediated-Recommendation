@@ -1,0 +1,43 @@
+\section{Experiments}
+\label{sec:experiments}
+
+% Experimental setup: models used, dataset splits, hardware, etc.
+% [TODO: fill in setup paragraph]
+
+\subsection{Does Mediation Improve Recommendation?}
+
+% Compare: Single Agent vs Centralized Aggregator vs Multi-Agent vs Multi-Agent+Routing
+% Metrics: preference win rate, Recall@K, NDCG@K, qualitative examples
+%
+% Core question: does querying other agents produce better recommendations
+% than a single-agent baseline?
+
+% [TODO: Table or Figure showing quality comparison across baselines]
+
+\subsection{What Does Mediation Cost?}
+
+% Analyze: token cost, latency, API calls, communication rounds, #queried agents
+% Suggested figures:
+%   - quality-cost trade-off scatter
+%   - latency breakdown by module
+%   - token usage by module
+%
+% Core question: is the quality gain worth the cost?
+
+% [TODO: Figure showing quality-cost trade-off]
+
+\subsection{Routing, Referral, and Failure Modes}
+
+% Combined analysis:
+%   - random routing vs similarity/trust routing
+%   - no referral vs one-hop referral (coverage, usefulness)
+%   - failure breakdown: wrong discovery, poor routing, vague injection,
+%     hallucination, aggregation failure, constraint violation
+%
+% Suggested figures:
+%   - failure breakdown bar chart
+%   - referral coverage / usefulness plot
+%
+% Full failure taxonomy in Appendix B; referral details in Appendix D.
+
+% [TODO: Figure showing failure breakdown]

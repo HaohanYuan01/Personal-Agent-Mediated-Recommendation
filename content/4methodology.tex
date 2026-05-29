@@ -1,0 +1,75 @@
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Overview of the Mediated Recommendation Workflow}
+
+% Insert Figure 2 here (pipeline diagram)
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{figures/workflow.pdf}
+%   \caption{The Personal Agent-Mediated Recommendation workflow.}
+%   \label{fig:workflow}
+% \end{figure}
+
+The workflow abstracts Personal Agent-Mediated Recommendation into three
+stages: \emph{selecting whom to ask}, \emph{collecting what they return},
+and \emph{turning distributed responses into a user-facing recommendation}.
+Concretely, a user request flows through the personal agent into agent
+discovery and routing, then contextual querying, participant responses,
+aggregation and ranking, and finally presentation and feedback.
+
+\subsection{Agent Discovery, Routing, and Context Injection}
+
+% Merge: Agent Discovery + Social Routing + Context Injection + Query Personalization
+%
+% Key points:
+% 1. Personal agent discovers candidate agents from graph + profiles (Eq. 1)
+% 2. Routes to a selected subset under budget B (Eq. 2)
+% 3. Maintains lightweight participant profiles (expertise, relationship,
+%    past usefulness, referral behavior)
+% 4. Injects context and personalizes per-participant query (Eq. 3)
+
+The requester agent maintains lightweight profiles of potential participants,
+capturing attributes such as expertise, relationship type, past usefulness,
+and referral behavior.
+These profiles inform both the selection of participants to query and the
+construction of participant-specific requests.
+Formally, discovery (Eq.~\ref{eq:discover}) retrieves a candidate set
+$\mathcal{D}_u$ from the social-agent graph and maintained profiles;
+routing (Eq.~\ref{eq:route}) selects the actual participants $\mathcal{S}_u$
+under budget constraints; and context injection (Eq.~\ref{eq:inject})
+personalizes each query $q_v$ for the target participant.
+
+\subsection{Participant Responses and Candidate Aggregation}
+
+% Merge: Participant-side Candidate Recall + Candidate Aggregation + Ranking
+%
+% Key points:
+% 1. Participants return candidates, evidence, rationale, or referrals
+% 2. Responses are candidate recall channels for the requester---not final recs
+% 3. Requester aggregates, deduplicates, reconciles, and ranks (Eq. 5)
+
+Responses from participants are treated as candidate recall channels.
+Each participant $\mathcal{A}_v$ processes the personalized query $q_v$
+against its local information $\mathcal{C}_v$ and returns candidates,
+evidence, rationale, or pointers to other agents (Eq.~\ref{eq:respond}).
+The requester agent then aggregates, deduplicates, reconciles, and ranks
+these multi-channel responses according to the user request and available
+evidence (Eq.~\ref{eq:aggregate}).
+
+\subsection{Presentation, Feedback, and Network Adaptation}
+
+% Merge: Result Presentation + Explanation + Feedback Update + Profile/Network/Weight Update
+%
+% Key points:
+% 1. Present ranked results with explanations and provenance
+% 2. Feedback updates preferences, participant profiles, routing, network weights
+% 3. Long-term adaptation mechanisms deferred to future work
+
+We separate the user-facing output from the subsequent adaptation step.
+The system first presents ranked results with concise explanations and
+provenance, indicating which participants contributed which candidates.
+User feedback may then update preferences, participant profiles, routing
+decisions, and network weights ($\Theta_u$ update).
+The detailed mechanisms for long-term profile and network adaptation are
+left as future work (Section~\ref{sec:futurework}).

@@ -1,0 +1,36 @@
+\section{Detailed Benchmark Schema}
+\label{app:benchmark_schema}
+
+% Full field definitions for each benchmark component:
+%
+% user profiles:       id, preferences (list), constraints (list),
+%                      interaction history (list of item ids + ratings)
+%
+% participant profiles: participant id, relationship type, expertise tags,
+%                       past usefulness score, referral history, trust score
+%
+% social-agent graph:  nodes (agent ids), edges (type: friend/trust/
+%                       subscription/referral, weight)
+%
+% requests:            request id, user id, natural-language query,
+%                       scenario type (A/B/C), ground-truth items (optional)
+%
+% injected queries:    request id, participant id, personalized query text,
+%                       injected context fields
+%
+% participant responses: request id, participant id, candidate list
+%                        (item/agent + score + rationale), referrals (optional)
+%
+% interaction traces:  ordered log of agent messages with timestamps,
+%                       sender, receiver, message type, token count
+%
+% costs:               request id, total tokens, latency (ms),
+%                       api calls, number of queried agents, rounds
+%
+% feedback:            request id, user id, selected items, ratings,
+%                       free-text corrections (optional)
+%
+% updates (optional):  request id, delta to participant profiles,
+%                       delta to routing weights, delta to trust scores
+
+% [TODO: formal JSON/table schema]

@@ -1,0 +1,117 @@
+\section{Background}
+\label{sec:background}
+
+Background here is problem-driven: we ask not what each line of work achieves
+in isolation, but which parts of the mediated recommendation problem it
+covers and which it leaves open.
+Our claim is that existing paradigms each capture a fragment of the shift, yet
+none places a user-owned personal agent at the center of the recommendation
+process as its mediator.
+
+\subsection{From Platform-Centric Ranking to Personal Agents}
+
+Classical recommender systems are organized around a platform that owns
+interaction data, models user preferences, and ranks items on the user's
+behalf, from collaborative filtering and matrix factorization
+\citep{koren2009matrix} to neural and graph-based recommenders
+\citep{he2017neural, fan2019graph}.
+In this setting the user is the \emph{object} of recommendation: the platform
+decides which candidates to consider and how to score them, and the user
+observes a ranked list.
+The locus of control---data, modeling, and selection---sits with the platform.
+
+Personal language agents disturb this arrangement.
+General-purpose LLM agents now plan, call tools, and act autonomously
+\citep{wang2024survey, park2023generative}, and \emph{personal} agents in
+particular hold a user's context and act as a persistent, user-owned interface
+to information and services \citep{li2024personal}.
+Such an agent can take on the active role the platform used to monopolize: it
+can decide what to ask for, whom to ask, how to combine answers, and how to
+explain the outcome.
+This relocates part of the mediating role from platforms toward user-owned
+agents, and motivates a recommendation paradigm built around that mediation.
+
+\subsection{Related Paradigms}
+
+We group prior work into six directions and, for each, note its core idea and
+what it leaves unaddressed for personal agent-mediated recommendation.
+
+\paragraph{Traditional recommendation.}
+Collaborative and content-based methods \citep{koren2009matrix, he2017neural}
+model a single platform's users and items.
+They assume centralized data and produce item rankings, with no notion of a
+user-owned agent that queries external parties.
+
+\paragraph{Social recommendation.}
+Social recommenders inject the social graph as an auxiliary signal to improve
+platform-side prediction \citep{ma2008sorec, fan2019graph}.
+The graph is a \emph{feature}, not an active routing structure: it does not
+determine whom an agent queries at inference time, nor how requests are
+personalized per contact.
+
+\paragraph{Federated recommendation.}
+Federated approaches keep data local and train shared models without
+centralizing user histories \citep{ammad2019federated, yang2020federated}.
+They address the privacy and locality of \emph{training}, but still target a
+single global recommender; they do not model an agent that discovers and
+queries other agents at request time.
+
+\paragraph{Conversational recommendation.}
+Conversational recommenders elicit preferences through multi-turn dialogue
+\citep{sun2018conversational, lei2020estimation, gao2021advances}.
+Interaction is typically between the user and a \emph{single} system; there is
+no agent-to-agent querying or aggregation across multiple independent
+participants.
+
+\paragraph{LLM and agentic recommendation.}
+Recent work uses LLMs as rankers, tuned recommenders, or interactive agents
+\citep{wu2024survey, hou2024large, bao2023tallrec, huang2023recommender,
+zhang2024generative, wang2024recmind}.
+These systems are powerful but largely retain a single-agent, single-source
+framing: one agent reasons over one corpus or tool set, rather than mediating
+across a decentralized network of peer or service agents.
+
+\paragraph{Multi-agent collaboration.}
+General multi-agent frameworks coordinate several LLM agents to solve tasks
+\citep{wu2023autogen, hong2023metagpt, guo2024large}.
+They provide the \emph{mechanism} of agent-to-agent communication, but
+collaboration is studied as a general capability; recommendation-specific
+concerns---discovery, social routing, candidate aggregation, provenance, and
+cost-bounded querying---are not first-class.
+
+\subsection{What Existing Paradigms Miss}
+
+Table~\ref{tab:paradigm_comparison} summarizes these directions along
+dimensions central to personal agent-mediated recommendation: whether the
+user owns the mediating agent, whether agent discovery and social routing are
+core, whether information stays behind local boundaries, whether agent-to-agent
+querying occurs, and whether feedback updates the network.
+
+\begin{table*}[t]
+\centering
+\caption{Comparison of recommendation paradigms. A2A = agent-to-agent.
+\cmark~= present; \xmark~= absent.}
+\label{tab:paradigm_comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccclcll}
+\toprule
+\textbf{Paradigm} & \textbf{User-Owned Agent} & \textbf{Agent Discovery} & \textbf{Local Info Boundary} & \textbf{Social Routing} & \textbf{A2A Querying} & \textbf{Feedback-Driven Update} & \textbf{Main Output} \\
+\midrule
+Traditional Recommendation    & \xmark & \xmark & \xmark & No routing                     & \xmark & Item model only           & Items \\
+Social Recommendation         & \xmark & \xmark & \xmark & Graph as static feature        & \xmark & Item model only           & Items \\
+Federated Recommendation      & \xmark & \xmark & \cmark & No routing                     & \xmark & Local model weights        & Items \\
+Conversational Recommendation & \xmark & \xmark & \xmark & No routing                     & \xmark & Preference within session  & Items or replies \\
+LLM / Agentic Recommendation  & \xmark & \xmark & \xmark & No routing                     & \xmark & Preference within session  & Items or replies \\
+Multi-Agent Collaboration     & \cmark & \cmark & \cmark & Task-driven, not social        & \cmark & Task-specific state        & Task result \\
+\midrule
+\textbf{Ours} & \cmark & \cmark & \cmark & \textbf{\makecell[l]{Active\\social routing}} & \cmark & \textbf{\makecell[l]{Preferences, profiles,\\routing weights, network}} & \textbf{\makecell[l]{Items, agents,\\or decisions}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+Existing paradigms capture parts of the shift, but none fully models the
+mediated workflow in which user-owned agents discover, query, aggregate, and
+adapt across decentralized social and information boundaries.
+This gap is what Personal Agent-Mediated Recommendation aims to fill, and what
+we define precisely in the next section.

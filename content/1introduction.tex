@@ -1,0 +1,74 @@
+\section{Introduction}
+
+Recommender systems have long been built around platform-centric ranking,
+where a centralized platform owns user data, models user preferences, and
+selects items on the user's behalf.
+This view underlies collaborative filtering and matrix factorization
+\citep{koren2009matrix}, neural recommenders \citep{he2017neural}, and their
+many extensions that incorporate auxiliary signals such as social ties
+\citep{ma2008sorec, fan2019graph} or privacy-preserving local training
+\citep{ammad2019federated}.
+Across these directions, the user remains a passive recipient of
+recommendations rather than an active organizer of the recommendation
+process, and the platform remains the sole mediator between users and items.
+
+The rise of personal language agents is changing this interface.
+Large language models now power autonomous agents that plan, use tools, and
+act on a user's behalf \citep{wang2024survey, park2023generative}, and a
+growing body of work applies them directly to recommendation
+\citep{wu2024survey, hou2024large, huang2023recommender, zhang2024generative}.
+Increasingly, such agents are \emph{personal}: owned by the user, holding the
+user's context, and serving as a persistent interface to information and
+services \citep{li2024personal}.
+A user can delegate to such an agent the tasks of searching, requesting,
+comparing, aggregating, and deciding---not only against a single platform,
+but across distributed information sources, services, and social contacts.
+
+This delegation introduces a new mediation layer.
+Rather than each platform independently mediating the relationship between a
+user and its items, a user-owned personal agent can mediate \emph{across}
+platforms, peers, and services: deciding whom to ask, what context to share,
+how to combine what comes back, and how to explain the result.
+Existing agentic recommenders largely retain the single-agent, single-source
+framing \citep{huang2023recommender, zhang2024generative}, while multi-agent
+systems \citep{wu2023autogen, guo2024large} study collaboration as a general
+mechanism rather than as a recommendation paradigm.
+Neither line treats the personal agent's decentralized, social, cost-bounded
+mediation of the recommendation process as the central object of study.
+
+\paragraph{Position.}
+We argue that recommender systems should move from platform-centric ranking
+to \textbf{Personal Agent-Mediated Recommendation}, where user-owned agents
+mediate intent, agent discovery, social routing, evidence aggregation, and
+decision support.
+Personal Agent-Mediated Recommendation is a recommendation-specific form of
+agent-mediated social coordination: multi-agent collaboration is the
+mechanism, but the paradigm is defined by how a personal agent organizes
+discovery, querying, aggregation, and feedback to serve a user's
+recommendation needs.
+
+We develop this position through clear definitions, a reference methodology,
+and a seed benchmark with pilot experiments that surface the paradigm's
+distinctive phenomena, costs, and failure modes.
+Our contributions are as follows:
+
+\begin{itemize}
+  \item We define \textbf{Personal Agent-Mediated Recommendation}, a
+  recommendation paradigm where user-owned agents mediate intent,
+  agent discovery, social routing, evidence collection, aggregation,
+  explanation, and feedback-driven adaptation.
+
+  \item We distinguish this paradigm from social recommendation,
+  federated recommendation, conversational recommendation, and general
+  multi-agent collaboration.
+
+  \item We propose a reference methodology covering intent understanding,
+  agent discovery and routing, context injection, participant responses,
+  aggregation, presentation, and feedback.
+
+  \item We design a seed benchmark and pilot evaluation suite for studying
+  quality, cost, latency, routing, referral, and failure modes.
+
+  \item We discuss implications for recommender systems, NLP and language
+  agents, privacy, trust, and agent marketplaces.
+\end{itemize}

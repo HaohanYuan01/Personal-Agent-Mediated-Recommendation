@@ -1,0 +1,111 @@
+\section{Definition}
+\label{sec:definition}
+
+We now define Personal Agent-Mediated Recommendation precisely, give a formal
+setup for the mediated workflow, and delimit its scope against neighboring
+paradigms.
+
+\subsection{Definition of Personal Agent-Mediated Recommendation}
+
+\begin{definition}[Personal Agent-Mediated Recommendation]
+A recommender-system setting in which a \emph{user-owned personal agent}
+\emph{mediates the recommendation process} by interpreting user intent,
+performing \emph{agent discovery} over relevant peer or service agents,
+\emph{social routing} to select participants under budget constraints,
+\emph{context injection} into participant-specific requests, collecting
+\emph{participant responses} as candidate recommendations or evidence,
+\emph{aggregating} multi-channel responses into a ranked output, presenting
+explanations with provenance, and \emph{updating} user preferences,
+participant profiles, network descriptions, and routing weights through
+feedback---all subject to cost, latency, privacy, and trust constraints.
+\end{definition}
+
+Three properties separate this setting from a platform simply adding an agent
+to its pipeline.
+First, the mediating agent is \emph{user-owned}: it holds the user's context
+and acts on the user's behalf rather than on a platform's.
+Second, mediation is \emph{decentralized and social}: candidates arrive from
+multiple independent participants reached through a social-agent graph, not
+from a single corpus.
+Third, mediation is \emph{cost-bounded}: querying others consumes tokens,
+latency, and trust, so deciding whom to ask is itself part of the problem.
+Personal Agent-Mediated Recommendation is thus a recommendation-specific form
+of agent-mediated social coordination, instantiated for the goal of producing
+personalized recommendations of items, agents, or decisions.
+
+\subsection{Formal Setup}
+
+Let $u$ denote a user with personal agent $\mathcal{A}_u$, local history
+$\mathcal{H}_u$, and a set of maintained profiles $\mathcal{P}_u =
+\{\mathcal{P}_{u\to v}\}$ describing potential participants $v$.
+Let $\mathcal{G}$ be the social-agent graph whose edges encode relationships
+such as friendship, trust, subscription, and referral.
+A peer or service agent $\mathcal{A}_v$ has access to local information,
+content, tools, or memory $\mathcal{C}_v$ that is not directly visible to
+$\mathcal{A}_u$.
+Given a natural-language request $q$ and a budget $B$ (tokens, latency, and
+API calls), the mediated workflow proceeds as:
+%
+\begin{align}
+\mathcal{D}_u &= \mathrm{Discover}(q,\, \mathcal{H}_u,\, \mathcal{G},\, \mathcal{P}_u), \label{eq:discover} \\
+\mathcal{S}_u &= \mathrm{Route}(q,\, \mathcal{H}_u,\, \mathcal{D}_u,\, B), \label{eq:route} \\
+q_v           &= \mathrm{Inject}(q,\, \mathcal{A}_u,\, \mathcal{A}_v,\, \mathcal{P}_{u\to v}), \label{eq:inject} \\
+r_v           &= \mathcal{A}_v(q_v,\, \mathcal{C}_v), \label{eq:respond} \\
+\hat{Y}_u     &= \mathrm{Aggregate}\!\left(q,\, \mathcal{H}_u,\, \{r_v\}_{v \in \mathcal{S}_u}\right). \label{eq:aggregate}
+\end{align}
+%
+Here $\mathcal{D}_u$ is the discovered candidate set of agents,
+$\mathcal{S}_u \subseteq \mathcal{D}_u$ the participants actually queried
+under budget $B$, $q_v$ the context-injected and personalized request sent to
+participant $v$, $r_v$ that participant's response (candidates, evidence,
+rationale, or further referrals), and $\hat{Y}_u$ the final user-facing
+output.
+After the user provides feedback $F_u$ on $\hat{Y}_u$, the agent updates its
+state:
+%
+\begin{equation}
+\Theta_u \leftarrow \mathrm{Update}(\Theta_u,\, F_u), \label{eq:update}
+\end{equation}
+%
+where $\Theta_u$ collects user preferences, participant profiles
+$\mathcal{P}_u$, network descriptions, and routing weights.
+Equations~\eqref{eq:discover}--\eqref{eq:update} make explicit that the object
+of study is the \emph{whole} mediated loop---whom to ask, what to send, what
+comes back, how to combine it, and how to adapt---rather than a single scoring
+function over items.
+
+\subsection{Scope and Boundaries}
+
+We delimit the paradigm against four neighbors; Table~\ref{tab:paradigm_comparison}
+gives the broader comparison.
+
+\paragraph{Not just multi-agent collaboration.}
+Multi-agent collaboration \citep{wu2023autogen, guo2024large} is the
+\emph{mechanism}; Personal Agent-Mediated Recommendation is the
+\emph{recommendation paradigm}.
+The paradigm is defined by recommendation-specific objectives---intent
+mediation, discovery, social routing, candidate aggregation, and
+feedback-driven adaptation---that a generic collaboration framework does not
+make first-class.
+
+\paragraph{Not just social recommendation.}
+Social recommendation \citep{ma2008sorec, fan2019graph} uses the social graph
+as a feature for platform-side ranking.
+Here the graph is an \emph{active routing structure}
+(Eqs.~\ref{eq:discover}--\ref{eq:route}): relationships determine which agents
+are discovered, queried, trusted, and injected with context.
+
+\paragraph{Not just conversational recommendation.}
+Conversational recommendation \citep{sun2018conversational, gao2021advances}
+centers on a single user--system dialogue.
+Our setting adds agent-to-agent communication (Eq.~\ref{eq:respond}) and
+multi-source aggregation (Eq.~\ref{eq:aggregate}) across many independent
+participants.
+
+\paragraph{Not just federated recommendation.}
+Federated recommendation \citep{ammad2019federated, yang2020federated}
+addresses privacy-preserving \emph{training} of a single global model.
+We instead study the personal agent's \emph{inference-time} mediation:
+discovery, routing, querying, and aggregation across decentralized
+participants, with privacy treated as an information-boundary constraint on
+$\mathcal{C}_v$ rather than a training objective.
